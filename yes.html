@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YAY!!!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body{
+      margin:0; min-height:100vh; overflow:hidden;
+      display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 30% 20%, #fff, transparent 40%),
+                  radial-gradient(circle at 80% 60%, #fff, transparent 40%),
+                  linear-gradient(135deg, #ffe0f0, #ff6b9a);
+      color: #2b2b2b;
+    }
+    .center{
+      text-align:center;
+      padding: 26px 20px;
+      width:min(640px, 92vw);
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 45px rgba(0,0,0,0.14);
+    }
+    h1{ margin:0 0 8px; font-size: 40px; }
+    p{ margin:0; font-size: 18px; }
+
+    img{
+      max-width: 100%;
+      border-radius: 18px;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .heart{
+      position:absolute;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: .9;
+      user-select:none;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+    }
+    @keyframes floatUp{
+      from { transform: translateY(20vh) scale(0.9); opacity: 0; }
+      15% { opacity: .95; }
+      to   { transform: translateY(-120vh) scale(1.35); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <h1>YAYYY!! 💖</h1>
+    <p>YOU WON'T REGRET IT BUBS!!! ❤️😉</p>
+    <img src="63347D02-DB89-4181-86A5-F3B7B4A92CCF.jpeg" alt="US">
+  </div>
+
+  <script>
+    const hearts = ["💖","💘","💝","💗","💓","💕","❤️","🫶"];
+
+    function spawnHeart() {
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+      const left = Math.random() * 100; // vw
+      const duration = 3 + Math.random() * 4; // seconds
+      const size = 18 + Math.random() * 28; // px
+
+      el.style.left = left + "vw";
+      el.style.bottom = "-10vh";
+      el.style.fontSize = size + "px";
+      el.style.animationDuration = duration + "s";
+
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    // lots of hearts
+    setInterval(spawnHeart, 120);
+  </script>
+</body>
+</html>
